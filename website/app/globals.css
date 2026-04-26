@@ -1,0 +1,225 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+/* ────────────────────────────────────────────────────────────────
+   Black / White / Red — high-contrast editorial
+   Token names preserved (parchment / ink / terracotta) so existing
+   components re-skin automatically without markup changes.
+   ────────────────────────────────────────────────────────────────*/
+@theme {
+  /* fonts (variable names from layout.tsx) */
+  --font-sans: var(--font-geist), 'ui-sans-serif', 'system-ui';
+  --font-display: var(--font-fraunces), 'ui-serif', 'Georgia';
+  --font-italic: var(--font-instrument), 'ui-serif', 'Georgia';
+  --font-mono: var(--font-geist-mono), 'ui-monospace';
+
+  /* core palette — pure B/W + red accent */
+  --color-parchment: #ffffff;        /* base background (was cream) */
+  --color-parchment-deep: #f4f4f4;   /* subtle alt surface */
+  --color-bone: #fafafa;             /* alt section bg */
+  --color-ink: #0a0a0a;              /* primary text / dark surface */
+  --color-ink-soft: #2a2a2a;         /* body text */
+  --color-ink-muted: #6b6b6b;        /* meta / eyebrow */
+  --color-rule: rgba(10, 10, 10, 0.14);
+
+  /* RED accent — the only chromatic color in the system */
+  --color-terracotta: #d42a2a;        /* primary red */
+  --color-terracotta-deep: #a51d1d;   /* hover/pressed red */
+  --color-jade: #d42a2a;              /* alias → red (legacy) */
+  --color-jade-deep: #a51d1d;         /* alias → red (legacy) */
+  --color-gold: #d42a2a;              /* alias → red (legacy) */
+
+  /* shadcn semantic mapping */
+  --color-background: #ffffff;
+  --color-foreground: #0a0a0a;
+  --color-card: #ffffff;
+  --color-card-foreground: #0a0a0a;
+  --color-popover: #ffffff;
+  --color-popover-foreground: #0a0a0a;
+  --color-primary: #0a0a0a;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #d42a2a;
+  --color-secondary-foreground: #ffffff;
+  --color-muted: #f4f4f4;
+  --color-muted-foreground: #6b6b6b;
+  --color-accent: #d42a2a;
+  --color-accent-foreground: #ffffff;
+  --color-destructive: #d42a2a;
+  --color-destructive-foreground: #ffffff;
+  --color-border: rgba(10, 10, 10, 0.14);
+  --color-input: rgba(10, 10, 10, 0.14);
+  --color-ring: #d42a2a;
+
+  /* radii — keep crisp */
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+}
+
+/* ── Dark mode overrides ───────────────────────────────────────── */
+html.dark,
+.dark {
+  --color-parchment: #0a0a0a !important;
+  --color-parchment-deep: #141414 !important;
+  --color-bone: #111111 !important;
+  --color-ink: #fafafa !important;
+  --color-ink-soft: #d4d4d4 !important;
+  --color-ink-muted: #8a8a8a !important;
+  --color-rule: rgba(255, 255, 255, 0.16) !important;
+
+  --color-terracotta: #ef4444 !important;
+  --color-terracotta-deep: #dc2626 !important;
+  --color-jade: #ef4444 !important;
+  --color-jade-deep: #dc2626 !important;
+  --color-gold: #ef4444 !important;
+
+  --color-background: #0a0a0a !important;
+  --color-foreground: #fafafa !important;
+  --color-card: #141414 !important;
+  --color-card-foreground: #fafafa !important;
+  --color-popover: #141414 !important;
+  --color-popover-foreground: #fafafa !important;
+  --color-primary: #fafafa !important;
+  --color-primary-foreground: #0a0a0a !important;
+  --color-secondary: #ef4444 !important;
+  --color-secondary-foreground: #ffffff !important;
+  --color-muted: #141414 !important;
+  --color-muted-foreground: #8a8a8a !important;
+  --color-accent: #ef4444 !important;
+  --color-accent-foreground: #ffffff !important;
+  --color-destructive: #ef4444 !important;
+  --color-destructive-foreground: #ffffff !important;
+  --color-border: rgba(255, 255, 255, 0.16) !important;
+  --color-input: rgba(255, 255, 255, 0.16) !important;
+  --color-ring: #ef4444 !important;
+  background-color: #0a0a0a !important;
+  color: #fafafa !important;
+}
+
+html.dark body,
+.dark body {
+  background-color: #0a0a0a !important;
+  color: #fafafa !important;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.11) 1px, transparent 1px),
+    radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px) !important;
+  background-size: 22px 22px, 13px 13px !important;
+  background-position: 0 0, 7px 11px !important;
+  background-attachment: fixed !important;
+}
+
+/* Let body grain show through section backgrounds */
+section,
+footer {
+  background-color: transparent !important;
+}
+section[id="donate"] {
+  background-color: var(--color-ink) !important;
+}
+.dark section[id="donate"] {
+  background-color: #050505 !important;
+}
+
+/* ── Base layer ────────────────────────────────────────────────── */
+@layer base {
+  * {
+    border-color: var(--color-border);
+    outline-color: color-mix(in oklab, var(--color-ring) 50%, transparent);
+  }
+
+  html {
+    background-color: var(--color-parchment);
+    color: var(--color-ink);
+  }
+
+  body {
+    background-color: var(--color-parchment);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    font-family: var(--font-sans);
+    font-feature-settings: "kern";
+    font-variant-ligatures: none;
+    background-image:
+      radial-gradient(rgba(10, 10, 10, 0.10) 1px, transparent 1px),
+      radial-gradient(rgba(10, 10, 10, 0.07) 1px, transparent 1px);
+    background-size: 22px 22px, 13px 13px;
+    background-position: 0 0, 7px 11px;
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    background: var(--color-terracotta);
+    color: #ffffff;
+  }
+}
+
+/* ── Custom utilities ──────────────────────────────────────────── */
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+    font-feature-settings: "kern";
+    font-variant-ligatures: none;
+  }
+  .font-italic {
+    font-family: var(--font-italic);
+    font-style: italic;
+  }
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  .text-balance { text-wrap: balance; }
+  .text-pretty { text-wrap: pretty; }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    color: var(--color-ink-muted);
+  }
+  .rule-bar {
+    display: inline-block;
+    height: 1px;
+    width: 2.5rem;
+    vertical-align: middle;
+    background-color: color-mix(in oklab, var(--color-ink) 60%, transparent);
+  }
+
+  .border-dotted-stamp { border: 1.5px dashed var(--color-rule); }
+
+  .underline-hand {
+    background-image: linear-gradient(
+      transparent 60%,
+      var(--color-terracotta) 60%,
+      var(--color-terracotta) 88%,
+      transparent 88%
+    );
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    padding: 0 0.1em;
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+  .animate-marquee {
+    animation: marquee 40s linear infinite;
+  }
+
+  .vignette {
+    box-shadow: inset 0 0 220px 40px rgba(0, 0, 0, 0.55);
+  }
+
+  /* Any grey text reddens on hover */
+  .text-ink-muted {
+    transition: color 220ms ease;
+  }
+  .text-ink-muted:hover {
+    color: var(--color-terracotta);
+  }
+}
